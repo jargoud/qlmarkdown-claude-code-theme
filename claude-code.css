@@ -1,0 +1,177 @@
+/* Rendu Markdown de Claude Code (app desktop) pour QLMarkdown.
+   À utiliser en complément du thème par défaut, pas à sa place. */
+
+:root {
+  --content-max-width: 800px;
+  --textPrimary: #000000e6;
+  --secondary: #0009;
+  --background: #fff;
+  --link: #0e3d7e;
+  --border: #00000014;
+  --line-muted: #0000001a;
+  --th-background: #0000000d;
+  --code-background: #0000000d;
+  --flow: 11.25px; /* .75 × taille du texte */
+
+  --hl_Background: var(--background);
+  --hl_Text: #14171f;
+  --hl_Number: #008080;
+  --hl_Escape: #008080;
+  --hl_String: #008000;
+  --hl_String_Pre_Processor: #008000;
+  --hl_Block_Comment: #6e7787;
+  --hl_Line_Comment: #6e7787;
+  --hl_Pre_Processor: #8200c2;
+  --hl_Line_Number: #6e7787;
+  --hl_Operator: #2b303b;
+  --hl_Interpolation: #14171f;
+  --hl_Keyword-1: #8200c2;
+  --hl_Keyword-2: #b34a00;
+  --hl_Keyword-3: #b34a00;
+  --hl_Keyword-4: #0051c2;
+  --hl_Keyword-5: #8200c2;
+  --hl_Keyword-6: #8200c2;
+  --hl_Diff_Deletion: #b80a18;
+  --hl_Diff_Addition: #008000;
+}
+
+@media (prefers-color-scheme: dark) {
+  :root {
+    --textPrimary: #ffffffed;
+    --secondary: #ffffff91;
+    --background: #191919;
+    --link: #84b9f3;
+    --border: #ffffff0a;
+    --line-muted: #ffffff1a;
+    --th-background: #ffffff0d;
+    --code-background: #ffffff13;
+
+    --hl_Text: #eaecf0;
+    --hl_Number: #5eeded;
+    --hl_Escape: #5eeded;
+    --hl_String: #98e963;
+    --hl_String_Pre_Processor: #98e963;
+    --hl_Block_Comment: #818a98;
+    --hl_Line_Comment: #818a98;
+    --hl_Pre_Processor: #cb7bf4;
+    --hl_Line_Number: #818a98;
+    --hl_Operator: #d3d7de;
+    --hl_Interpolation: #eaecf0;
+    --hl_Keyword-1: #cb7bf4;
+    --hl_Keyword-2: #fba860;
+    --hl_Keyword-3: #fba860;
+    --hl_Keyword-4: #70b0ff;
+    --hl_Keyword-5: #cb7bf4;
+    --hl_Keyword-6: #cb7bf4;
+    --hl_Diff_Deletion: #f47b86;
+    --hl_Diff_Addition: #98e963;
+  }
+}
+
+.hl.sng { color: var(--hl_String); }
+
+article {
+  border: 0;
+  font-size: 15px;
+  line-height: 21px;
+}
+
+/* Espacement vertical */
+.markdown-body :is(p, ul, ol, dl, blockquote, pre, table, details, .markdown-alert, .mermaid) {
+  margin-block: var(--flow) 0;
+}
+.markdown-body :is(li, blockquote, details, .markdown-alert) > :first-child { margin-top: 0; }
+.markdown-body li,
+.markdown-body li + li,
+.markdown-body li > :is(p, ul, ol) { margin-top: calc(var(--flow) * .333); }
+.markdown-body :is(ul, ol, dl) + :is(p, blockquote, pre, table, .markdown-alert),
+.markdown-body table + * { margin-top: calc(var(--flow) * 2); }
+
+/* Titres */
+.markdown-body :is(h1, h2, h3, h4, h5, h6) {
+  margin-bottom: 0;
+  padding-bottom: 0;
+  border: 0;
+  font-weight: 580;
+  line-height: 1.3;
+  text-wrap: balance;
+}
+.markdown-body h1 { margin-top: calc(var(--flow) * 3); font-size: 1.75em; line-height: 1.25; }
+.markdown-body h2 { margin-top: calc(var(--flow) * 2.5); font-size: 1.375em; line-height: 1.25; }
+.markdown-body h3 { margin-top: calc(var(--flow) * 2); font-size: 1.125em; }
+.markdown-body :is(h4, h5, h6) { margin-top: calc(var(--flow) * 1.667); }
+.markdown-body h4 { font-size: 1em; }
+.markdown-body :is(h5, h6) { font-size: .875em; }
+.markdown-body h6 { color: var(--secondary); }
+
+/* Texte */
+.markdown-body :is(strong, b, th) { font-weight: 580; }
+.markdown-body a[href] {
+  text-decoration-line: underline;
+  text-decoration-thickness: 1px;
+  text-decoration-color: color-mix(in srgb, currentColor 40%, transparent);
+  text-underline-offset: 3px;
+}
+.markdown-body a[href]:hover { text-decoration-color: currentColor; }
+.markdown-body blockquote {
+  margin-left: .5em;
+  padding-left: 1em;
+  border-left: 4px solid var(--line-muted);
+  color: var(--secondary);
+}
+.markdown-body hr {
+  height: 0;
+  margin: calc(var(--flow) * 2) .375em 0;
+  background: none;
+  border-top: 1px solid var(--line-muted);
+}
+
+/* Listes */
+.markdown-body :is(ul, ol) { padding-left: 2em; }
+.markdown-body li { padding-left: .5em; }
+.markdown-body li.task-list-item { margin-left: -1.5em; }
+.markdown-body li.task-list-item:has(> input:checked) {
+  color: var(--secondary);
+  text-decoration: line-through;
+}
+
+/* Code */
+.markdown-body :not(pre) > code {
+  padding: 1px 4px;
+  border-radius: 4px;
+  font-size: .9em;
+  line-height: 1;
+  white-space: pre-wrap;
+  overflow-wrap: break-word;
+}
+.markdown-body pre {
+  max-width: none;
+  padding: 10px calc(10px + 1ch);
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  color: var(--hl_Text);
+  font-size: 13px;
+  line-height: 19px;
+  tab-size: 2;
+}
+
+/* Tableaux */
+.markdown-body table {
+  width: fit-content;
+  max-width: 100%;
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  border-collapse: separate;
+  font-variant-numeric: tabular-nums lining-nums;
+}
+.markdown-body table tr,
+.markdown-body table tr:nth-child(2n) { background: none; border: 0; }
+.markdown-body table :is(th, td) {
+  min-width: 3.25em; /* évite que « [ ] » se coupe sur l'espace */
+  padding: .4375em .75em;
+  border: 0;
+  vertical-align: top;
+}
+.markdown-body table th:not([align]) { text-align: start; }
+.markdown-body table th { background: var(--th-background); }
+.markdown-body table td { border-top: 1px solid var(--border); }
